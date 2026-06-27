@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>秦亮 - Java后端开发实习生</title>
+<style>
+  @page { size: A4; margin: 0; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #333;
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 16mm 10mm 16mm;
+  }
+
+  /* ===== 头部 ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #1a1a1a;
+  }
+  .header .name {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #1a1a1a;
+  }
+  .header .meta {
+    font-size: 11px;
+    color: #666;
+    margin-top: 3px;
+  }
+  .header .meta span { margin: 0 10px; }
+
+  /* ===== 分部标题 ===== */
+  .section {
+    margin-bottom: 7px;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 2px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== 个人优势 ===== */
+  .summary p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ===== 项目经历 ===== */
+  .project {
+    margin-bottom: 6px;
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .project-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .project-role {
+    font-size: 11px;
+    color: #666;
+    margin-left: 8px;
+    font-weight: normal;
+  }
+  .project-date {
+    font-size: 11px;
+    color: #888;
+    white-space: nowrap;
+  }
+  .project-desc {
+    font-size: 11px;
+    color: #666;
+    margin: 2px 0 3px 0;
+    line-height: 1.5;
+  }
+  .project-tech {
+    font-size: 10.5px;
+    color: #888;
+    margin-bottom: 3px;
+  }
+  .project-tech strong { color: #555; font-weight: 600; }
+
+  .project ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .project ul li {
+    font-size: 11.5px;
+    color: #444;
+    line-height: 1.55;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 1px;
+  }
+  .project ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #555;
+    font-size: 9px;
+    top: 2px;
+  }
+
+  /* ===== 教育 ===== */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .edu-row .school { font-weight: 700; color: #1a1a1a; }
+  .edu-row .major { color: #555; }
+  .edu-row .date { color: #888; font-size: 11px; }
+  .edu-detail {
+    font-size: 11px;
+    color: #777;
+    margin-top: 1px;
+  }
+
+  /* ===== 专业技能 ===== */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .skill-item {
+    font-size: 11.5px;
+    color: #444;
+    line-height: 1.5;
+  }
+  .skill-item strong { color: #222; }
+
+  /* ===== 打印优化 ===== */
+  @media print {
+    body {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 12mm 15mm 8mm 15mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<div class="header">
+  <div class="name">秦 亮</div>
+  <div class="meta">
+    <span>Java后端开发实习生</span>
+    <span>｜</span>
+    <span>男 · 21岁</span>
+    <span>｜</span>
+    <span>15039840966</span>
+    <span>｜</span>
+    <span>2319036258@qq.com</span>
+    <span>｜</span>
+    <span>期望城市：郑州</span>
+  </div>
+</div>
+
+<!-- ===== 个人优势 ===== -->
+<div class="section summary">
+  <div class="section-title">个人优势</div>
+  <p>
+    软件工程专业排名前15%，具备<strong>Spring Cloud 微服务架构实战经验</strong>，独立完成从数据库设计、后端开发到前端界面的全栈项目。熟悉 <strong>MySQL 行级锁机制与并发控制</strong>、分布式系统容错（断路器/服务降级），理解分布式事务补偿模式。熟练使用 Git 协作，学习主动性强，可全职实习。
+  </p>
+</div>
+
+<!-- ===== 项目经历 ===== -->
+<div class="section">
+  <div class="section-title">项目经历</div>
+
+  <!-- 项目1：外卖平台 -->
+  <div class="project">
+    <div class="project-header">
+      <div>
+        <span class="project-name">校园外卖微服务平台</span>
+        <span class="project-role">组长 · 核心后端开发</span>
+      </div>
+      <span class="project-date">2026.02 – 2026.04</span>
+    </div>
+    <div class="project-desc">
+      面向全校师生的一站式外卖配送平台，涵盖浏览菜单 → 下单 → 商家接单 → 骑手配送 → 确认送达的完整业务闭环。
+    </div>
+    <div class="project-tech">
+      <strong>技术栈：</strong>Spring Boot 3.2 + Spring Cloud 2023 + MyBatis-Plus + MySQL 8.0 + Resilience4j + Vue 3 + Element Plus
+    </div>
+    <ul>
+      <li>设计<strong>微服务架构</strong>，拆分用户/商家/订单/骑手/消息 5个独立服务，Eureka 注册中心 + Gateway 统一网关，每个服务独享数据库；</li>
+      <li>实现<strong>库存并发安全方案</strong>：利用 MySQL InnoDB 行锁 + CAS 模式（<code>WHERE stock &gt;= #{quantity}</code>）防止超卖，无需引入分布式锁；</li>
+      <li>设计<strong>分布式事务补偿机制</strong>：下单时追踪已扣减商品，中途失败自动回滚库存，ERROR 日志兜底人工介入，实现最终一致性；</li>
+      <li>配置 <strong>Resilience4j 断路器 + Feign Fallback</strong>，商户/骑手服务异常时快速熔断返回降级结果，防止服务雪崩；</li>
+      <li>订单表采用<strong>价格快照</strong>存储成交时的商品名称与价格，后续调价不影响历史订单；</li>
+      <li>使用 Vue 3 + Element Plus 开发学生端/商家端/骑手端三个角色前端界面。</li>
+    </ul>
+  </div>
+
+  <!-- 项目2：电影院 -->
+  <div class="project">
+    <div class="project-header">
+      <div>
+        <span class="project-name">电影院在线选座购票系统</span>
+        <span class="project-role">后端开发</span>
+      </div>
+      <span class="project-date">2025.05 – 2025.06</span>
+    </div>
+    <div class="project-tech">
+      <strong>技术栈：</strong>Java Servlet + JDBC + MySQL + Tomcat + HTML/CSS/JS + Ajax
+    </div>
+    <ul>
+      <li>实现用户注册登录（MD5 加密 + Session 会话）、影片分页展示、可视化选座购票、订单管理等功能；</li>
+      <li>利用<strong>数据库乐观锁</strong>（版本号字段）解决选座并发冲突，防止同一座位被重复购买；</li>
+      <li>使用 Filter 过滤器实现用户/管理员权限分离，Druid 连接池优化数据库连接管理。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 教育经历 ===== -->
+<div class="section">
+  <div class="section-title">教育经历</div>
+  <div class="edu-row">
+    <span class="school">郑州轻工业大学</span>
+    <span class="major">软件工程 · 本科</span>
+    <span class="date">2023 – 2027</span>
+  </div>
+  <div class="edu-detail">
+    专业排名前15% ｜ 主修：数据结构与算法、Java程序设计、数据库技术、操作系统、软件工程
+  </div>
+</div>
+
+<!-- ===== 专业技能 ===== -->
+<div class="section">
+  <div class="section-title">专业技能</div>
+  <div class="skills-grid">
+    <div class="skill-item"><strong>Java：</strong>SE基础扎实，熟悉集合/多线程/JVM内存模型与GC机制</div>
+    <div class="skill-item"><strong>框架：</strong>Spring Boot 3、Spring Cloud（Eureka/Gateway/Feign）、MyBatis-Plus</div>
+    <div class="skill-item"><strong>数据库：</strong>MySQL，熟悉索引优化、事务隔离级别、InnoDB行锁机制</div>
+    <div class="skill-item"><strong>微服务容错：</strong>Resilience4j 断路器、Feign 降级、补偿式分布式事务</div>
+    <div class="skill-item"><strong>中间件：</strong>了解 RabbitMQ 消息模型、死信队列、消息幂等性方案</div>
+    <div class="skill-item"><strong>前端：</strong>Vue 3 + Element Plus，可独立开发管理后台类页面</div>
+    <div class="skill-item"><strong>工具：</strong>Git、IntelliJ IDEA、Maven、Linux 常用命令</div>
+  </div>
+</div>
+
+</body>
+</html>

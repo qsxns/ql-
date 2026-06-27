@@ -1,0 +1,53 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/campus_order?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cloud:
+    loadbalancer:
+      ribbon:
+        enabled: false
+  # rabbitmq:
+  #   host: localhost
+  #   port: 5672
+  #   username: guest
+  #   password: guest
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true  # 自动将下划线字段映射为驼峰属性
+
+# Resilience4j 断路器配置 —— 防止级联故障
+# 当商家服务或骑手服务不可用时, 断路器快速熔断, 避免请求堆积耗尽线程池
+resilience4j:
+  circuitbreaker:
+    instances:
+      merchantService:
+        sliding-window-size: 10              # 滑动窗口大小: 统计最近10次调用
+        failure-rate-threshold: 50           # 失败率超过50%则熔断
+        wait-duration-in-open-state: 10s     # 熔断后10秒进入半开状态, 尝试恢复
+        permitted-number-of-calls-in-half-open-state: 3  # 半开状态下最多允许3次试探调用
+      riderService:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+  timelimiter:
+    instances:
+      merchantService:
+        timeout-duration: 3s   # 调用超时3秒即视为失败
+      riderService:
+        timeout-duration: 3s
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

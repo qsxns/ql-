@@ -1,0 +1,65 @@
+# ===== Java / Maven =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!*.jar
+*.class
+*.war
+*.ear
+*.log
+
+# ===== Maven Wrapper =====
+.mvn/wrapper/maven-wrapper.properties
+
+# ===== IDE =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+.factorypath
+*.swp
+*.swo
+*~
+
+# ===== VS Code =====
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+.vscode/extensions.json
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Environment =====
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-local.properties
+*.local.yml
+*.local.properties
+
+# ===== Logs =====
+logs/
+*.log*
+
+# ===== Temp =====
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ===== Node (frontend) =====
+node_modules/
+dist/
+.nuxt/
+.output/
+.vite/
+*.tsbuildinfo
+
+# ===== Docker =====
+docker-compose.override.yml

@@ -1,0 +1,18 @@
+server:
+  port: 8761  # Eureka 默认端口
+
+spring:
+  application:
+    name: eureka-service
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false  # Eureka Server 自身不注册
+    fetch-registry: false        # 不拉取注册表(自己是注册中心)
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    enable-self-preservation: false  # 开发环境关闭自我保护, 方便调试
+    eviction-interval-timer-in-ms: 5000  # 剔除过期实例间隔(毫秒)

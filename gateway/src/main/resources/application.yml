@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true               # 启用服务发现, 自动从Nacos获取服务列表
+          lower-case-service-id: true # 服务名转小写
+      routes:
+        # ========== 用户服务路由 ==========
+        - id: user-service
+          uri: lb://user-service      # lb:// 表示使用LoadBalancer做客户端负载均衡
+          predicates:
+            - Path=/api/user/**       # 路径匹配规则: /api/user/** 的请求转发到 user-service
+        # ========== 订单服务路由 ==========
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/order/**
+        # ========== 商家服务路由 ==========
+        - id: merchant-service
+          uri: lb://merchant-service
+          predicates:
+            - Path=/api/merchant/**
+        # ========== 骑手服务路由 ==========
+        - id: rider-service
+          uri: lb://rider-service
+          predicates:
+            - Path=/api/rider/**
+        # ========== 消息服务路由 ==========
+        - id: message-service
+          uri: lb://message-service
+          predicates:
+            - Path=/api/message/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
